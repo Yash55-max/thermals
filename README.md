@@ -5,7 +5,36 @@
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![Linux: All Major Distros](https://img.shields.io/badge/platform-Linux-orange.svg)](https://kernel.org)
 
-**Thermals** (`asus-thermals-control`) is a lightweight, zero-dependency Linux hardware telemetry monitor and platform thermal controller. Designed for modern laptops and desktop workstations, Thermals provides real-time sensor monitoring, a closed-loop graduated thermal limiter, battery longevity controls, CPU Turbo Boost regulation, and dual graphical (GUI) and command-line (CLI/JSON) interfaces.
+**Thermals** (`asus-thermals-control`) is a lightweight, zero-dependency Linux hardware telemetry monitor and platform thermal controller. Designed for modern laptops and desktop workstations, Thermals provides real-time sensor monitoring, a closed-loop graduated thermal limiter, battery longevity controls, CPU Turbo Boost regulation, and unified **GNOME top bar extension**, graphical (GUI), and command-line (CLI/JSON) interfaces.
+
+## GNOME Shell Extension (Top Bar Cockpit)
+
+![Thermals GNOME Shell Extension](assets/thermals-gnome-extension.png)
+
+Monitor sensors and control every thermal setting directly from the GNOME top bar (GNOME Shell 45–50) with full two-way sync to the `thermals` terminal CLI and `thermals.service` daemon:
+
+- **Horizontal instrument cluster:** Live Cairo arc gauges for **CPU**, **GPU**, **SSD**, **ACPI**, **Wi-Fi**, **Fan**, and **Battery**.
+- **Drive mode & quick paddles:** Segmented `Quiet / Balanced / Perf` selector plus `Silent` and `Cooler Boost` paddles.
+- **Climate-style temp ceiling:** Inline `ON / OFF` toggle, `− / +` stepper, and `65°–85°` quick preset chips.
+- **Powertrain & battery:** Turbo Boost toggle, segmented CPU EPP (`Pwr / Bal− / Bal+ / Perf`), and `60% / 80% / 100%` battery charge cap.
+- **One-click tools:** Start/stop `thermals.service`, open the live terminal monitor (`thermals --monitor`), launch the desktop dashboard, send test alerts, and open preferences.
+
+```bash
+# Install CLI, systemd user service unit, and GNOME Shell extension
+bash install.sh --user --with-extension
+
+# Enable passwordless background control for boost/EPP/profile/battery limits
+bash install-helper.sh
+
+# Auto-start the background daemon on login (optional)
+systemctl --user enable --now thermals.service
+```
+
+> On Wayland, log out and log back in once after installing so GNOME Shell loads the extension. If upgrading from a release archive, you can also install the standalone bundle directly:
+> ```bash
+> gnome-extensions install --force dist/thermals-gnome-extension-1.3.0.zip
+> gnome-extensions enable thermals@yash55-max.github.io
+> ```
 
 ---
 
@@ -89,7 +118,7 @@ bash install.sh --enable-service
 bash package.sh
 
 # Install package
-sudo apt install ./dist/asus-thermals-control_1.2.0_all.deb
+sudo apt install ./dist/asus-thermals-control_1.3.0_all.deb
 ```
 
 #### Arch Linux / Manjaro (PKGBUILD)

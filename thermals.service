@@ -5,12 +5,13 @@ After=default.target
 
 [Service]
 Type=simple
+Environment=PYTHONUNBUFFERED=1
 ExecStart=/usr/bin/env thermals --daemon
 Restart=on-failure
 RestartSec=5s
 
-# Failsafe cleanup: restore firmware fan curves on service stop
-ExecStopPost=-/usr/local/sbin/asus-thermal-profile restore-fans
+# Failsafe cleanup: restore firmware fan curves on service stop (non-fatal if helper unavailable)
+ExecStopPost=-/usr/bin/sudo -n /usr/local/sbin/asus-thermal-profile restore-fans
 
 [Install]
 WantedBy=default.target

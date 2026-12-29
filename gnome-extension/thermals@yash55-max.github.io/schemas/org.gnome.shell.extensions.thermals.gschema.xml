@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <enum id="org.gnome.shell.extensions.thermals.panel-metric">
+    <value nick="cpu" value="0"/>
+    <value nick="gpu" value="1"/>
+    <value nick="both" value="2"/>
+    <value nick="hottest" value="3"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.thermals.panel-position">
+    <value nick="left" value="0"/>
+    <value nick="center" value="1"/>
+    <value nick="right" value="2"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.thermals.temp-unit">
+    <value nick="celsius" value="0"/>
+    <value nick="fahrenheit" value="1"/>
+  </enum>
+
+  <schema id="org.gnome.shell.extensions.thermals" path="/org/gnome/shell/extensions/thermals/">
+    <key name="poll-interval" type="i">
+      <default>3</default>
+      <range min="1" max="30"/>
+      <summary>Polling interval in seconds</summary>
+      <description>How often to refresh telemetry from the thermals CLI.</description>
+    </key>
+    <key name="panel-metric" enum="org.gnome.shell.extensions.thermals.panel-metric">
+      <default>'cpu'</default>
+      <summary>Top bar temperature metric</summary>
+      <description>Which temperature reading to display in the GNOME top bar.</description>
+    </key>
+    <key name="panel-position" enum="org.gnome.shell.extensions.thermals.panel-position">
+      <default>'right'</default>
+      <summary>Top bar panel position</summary>
+      <description>Panel box where the Thermals indicator is placed.</description>
+    </key>
+    <key name="temp-unit" enum="org.gnome.shell.extensions.thermals.temp-unit">
+      <default>'celsius'</default>
+      <summary>Temperature unit</summary>
+      <description>Display temperatures in Celsius or Fahrenheit.</description>
+    </key>
+    <key name="show-icon" type="b">
+      <default>true</default>
+      <summary>Show top bar icon</summary>
+      <description>Show the thermometer icon next to the temperature readout.</description>
+    </key>
+    <key name="show-profile-badge" type="b">
+      <default>true</default>
+      <summary>Show profile badge</summary>
+      <description>Show a compact active profile badge (Q/B/P) in the top bar.</description>
+    </key>
+    <key name="cli-path" type="s">
+      <default>''</default>
+      <summary>Custom thermals CLI path</summary>
+      <description>Leave empty to auto-detect thermals in PATH and standard install locations.</description>
+    </key>
+  </schema>
+</schemalist>

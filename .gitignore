@@ -9,3 +9,4 @@ build/
 *.tar.gz
 *.zip
 *.egg-info/
+gschemas.compiled

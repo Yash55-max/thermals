@@ -46,7 +46,7 @@ except ImportError:
     TKINTER_AVAILABLE = False
 
 APP_NAME = "Thermals"
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 
 # Filesystem paths
 PROFILE_STD_PATH = Path("/sys/firmware/acpi/platform_profile")
@@ -2031,15 +2031,17 @@ def run_daemon() -> int:
     limiter = GraduatedThermalLimiter()
     config = load_config()
 
-    print(f"[{APP_NAME}] Starting background thermal daemon on {sys_info['summary']}...")
-    print(f"[{APP_NAME}] Target Limiter: {'ENABLED (' + str(config.get('target_temp_c')) + '°C)' if config.get('target_temp_enabled') else 'DISABLED'}")
-    print(f"[{APP_NAME}] Push Alerts: {'ENABLED' if config.get('alerts_enabled') else 'DISABLED'}")
+    print(f"[{APP_NAME}] Starting background thermal daemon on {sys_info['summary']}...", flush=True)
+    print(f"[{APP_NAME}] Target Limiter: {'ENABLED (' + str(config.get('target_temp_c')) + '°C)' if config.get('target_temp_enabled') else 'DISABLED'}", flush=True)
+    print(f"[{APP_NAME}] Push Alerts: {'ENABLED' if config.get('alerts_enabled') else 'DISABLED'}", flush=True)
 
     running = True
+    alert_latched: dict[str, bool] = {"cpu": False, "gpu": False}
+    last_alert_time: dict[str, float] = {"cpu": 0.0, "gpu": 0.0}
 
     def stop_daemon(signum: int, _frame: Any) -> None:
         nonlocal running
-        print(f"\n[{APP_NAME}] Received stop signal ({signum}), shutting down cleanly...")
+        print(f"\n[{APP_NAME}] Received stop signal ({signum}), shutting down cleanly...", flush=True)
         running = False
         FanSafetyController.restore_all_fans()
 
@@ -2067,7 +2069,28 @@ def run_daemon() -> int:
                     hysteresis_c=float(config.get("target_hysteresis_c", 5.0)),
                 )
 
-            # Record daemon state for client inspections
+            # Push Alerts Evaluation (daemon parity with GUI)
+            if config.get("alerts_enabled", False):
+                now = time.monotonic()
+                for key, limit_key, label in (
+                    ("cpu", "cpu_alert_c", "CPU"),
+                    ("gpu", "gpu_alert_c", "GPU"),
+                ):
+                    cur_t = temps.get(key)
+                    limit_t = float(config.get(limit_key, 85.0))
+                    if cur_t is not None and cur_t >= limit_t:
+                        if not alert_latched[key] or (now - last_alert_time[key] > ALERT_COOLDOWN_SECONDS):
+                            alert_latched[key] = True
+                            last_alert_time[key] = now
+                            dispatch_push_notification(
+                                f"High {label} Temperature Alert",
+                                f"{label} reached {cur_t:.1f}°C (Threshold: {limit_t:.1f}°C).",
+                                urgency="critical",
+                            )
+                    elif cur_t is not None and cur_t <= (limit_t - ALERT_RESET_HYSTERESIS):
+                        alert_latched[key] = False
+
+            # Record daemon state atomically for CLI/extension clients
             state_data = {
                 "timestamp": datetime.now().isoformat(),
                 "hottest_temp": hottest,
@@ -2078,7 +2101,9 @@ def run_daemon() -> int:
                 "cpu_boost": ThermalControlManager.get_cpu_boost(),
             }
             try:
-                DAEMON_STATE_PATH.write_text(json.dumps(state_data, indent=2) + "\n", encoding="utf-8")
+                tmp_path = DAEMON_STATE_PATH.with_suffix(".json.tmp")
+                tmp_path.write_text(json.dumps(state_data, indent=2) + "\n", encoding="utf-8")
+                os.replace(tmp_path, DAEMON_STATE_PATH)
             except OSError:
                 pass
 
@@ -2093,7 +2118,7 @@ def run_daemon() -> int:
                 DAEMON_STATE_PATH.unlink()
             except OSError:
                 pass
-        print(f"[{APP_NAME}] Daemon stopped cleanly.")
+        print(f"[{APP_NAME}] Daemon stopped cleanly.", flush=True)
     return 0
 
 

@@ -7,8 +7,10 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 MODE="user"
 INSTALL_DEPS=false
 INSTALL_HELPER=false
+INSTALL_EXTENSION=false
 ENABLE_SERVICE=false
 UNINSTALL=false
+EXT_UUID="thermals@yash55-max.github.io"
 
 show_help() {
   cat <<EOF
@@ -21,6 +23,7 @@ Options:
   --system          Install system-wide to /usr/local (requires sudo)
   --install-deps    Install system dependencies via apt, dnf, pacman, or zypper
   --with-helper     Install privileged hardware helper for fan & battery limits (requires sudo)
+  --with-extension  Install and compile the GNOME Shell top bar extension
   --enable-service  Install and enable the background thermal limiter systemd service
   --uninstall       Remove installed application files, shortcuts, and service
   --check           Run environment and hardware sensor diagnostics
@@ -34,6 +37,7 @@ while [[ $# -gt 0 ]]; do
     --system) MODE="system"; shift ;;
     --install-deps) INSTALL_DEPS=true; shift ;;
     --with-helper) INSTALL_HELPER=true; shift ;;
+    --with-extension) INSTALL_EXTENSION=true; shift ;;
     --enable-service) ENABLE_SERVICE=true; shift ;;
     --uninstall) UNINSTALL=true; shift ;;
     --check)
@@ -68,6 +72,10 @@ if [[ "$UNINSTALL" == true ]]; then
   rm -f "$HOME/.local/bin/thermals"
   rm -f "$HOME/.local/share/applications/thermals.desktop"
   rm -f "$HOME/.local/share/icons/hicolor/scalable/apps/thermals.svg"
+  if command -v gnome-extensions >/dev/null 2>&1; then
+    gnome-extensions disable "$EXT_UUID" 2>/dev/null || true
+  fi
+  rm -rf "$HOME/.local/share/gnome-shell/extensions/$EXT_UUID"
 
   # System uninstall (if root or sudo available)
   if [[ "$EUID" -eq 0 ]] || command -v sudo >/dev/null 2>&1; then
@@ -166,7 +174,9 @@ EOF
 
   if [[ "$ENABLE_SERVICE" == true ]]; then
     echo "Installing systemd system service..."
-    sudo install -m 0644 "$SCRIPT_DIR/thermals.service" /etc/systemd/system/thermals.service
+    sed "s|ExecStart=/usr/bin/env thermals --daemon|ExecStart=$TARGET_BIN/thermals --daemon|" \
+      "$SCRIPT_DIR/thermals.service" | sudo tee /etc/systemd/system/thermals.service >/dev/null
+    sudo chmod 0644 /etc/systemd/system/thermals.service
     sudo systemctl daemon-reload
     sudo systemctl enable --now thermals.service
     echo "Thermals background service enabled and started."
@@ -216,14 +226,20 @@ EOF
     gtk-update-icon-cache -f -t "$HOME/.local/share/icons/hicolor" >/dev/null 2>&1 || true
   fi
 
-  if [[ "$ENABLE_SERVICE" == true ]]; then
+  if [[ "$ENABLE_SERVICE" == true || "$INSTALL_EXTENSION" == true ]]; then
     echo "Installing systemd user service..."
     USER_SVC_DIR="$HOME/.config/systemd/user"
     mkdir -p "$USER_SVC_DIR"
-    install -m 0644 "$SCRIPT_DIR/thermals.service" "$USER_SVC_DIR/thermals.service"
+    sed "s|ExecStart=/usr/bin/env thermals --daemon|ExecStart=$BIN_DIR/thermals --daemon|" \
+      "$SCRIPT_DIR/thermals.service" > "$USER_SVC_DIR/thermals.service"
+    chmod 0644 "$USER_SVC_DIR/thermals.service"
     systemctl --user daemon-reload
-    systemctl --user enable --now thermals.service
-    echo "Thermals user background service enabled and started."
+    if [[ "$ENABLE_SERVICE" == true ]]; then
+      systemctl --user enable --now thermals.service
+      echo "Thermals user background service enabled and started."
+    else
+      echo "Thermals user service unit installed (toggle it from the top bar or run: systemctl --user enable --now thermals.service)."
+    fi
   fi
 fi
 
@@ -231,6 +247,30 @@ if [[ "$INSTALL_HELPER" == true ]]; then
   echo
   echo "Installing privileged hardware helper..."
   bash "$SCRIPT_DIR/install-helper.sh"
+fi
+
+if [[ "$INSTALL_EXTENSION" == true ]]; then
+  EXT_SRC="$SCRIPT_DIR/gnome-extension/$EXT_UUID"
+  EXT_DEST="$HOME/.local/share/gnome-shell/extensions/$EXT_UUID"
+  if [[ -d "$EXT_SRC" ]]; then
+    echo
+    echo "Installing GNOME Shell extension ($EXT_UUID)..."
+    mkdir -p "$HOME/.local/share/gnome-shell/extensions"
+    rm -rf "$EXT_DEST"
+    cp -r "$EXT_SRC" "$EXT_DEST"
+    if command -v glib-compile-schemas >/dev/null 2>&1; then
+      glib-compile-schemas "$EXT_DEST/schemas"
+    else
+      echo "Warning: glib-compile-schemas not found; extension settings schema was not compiled." >&2
+    fi
+    if command -v gnome-extensions >/dev/null 2>&1; then
+      gnome-extensions enable "$EXT_UUID" 2>/dev/null || \
+        echo "Note: Log out and log back in (Wayland), then run: gnome-extensions enable $EXT_UUID"
+    fi
+    echo "GNOME Shell extension installed to $EXT_DEST"
+  else
+    echo "Warning: Extension source not found at $EXT_SRC" >&2
+  fi
 fi
 
 echo

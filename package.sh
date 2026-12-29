@@ -2,8 +2,9 @@
 # Build release packages for asus-thermals-control across Linux distributions
 set -euo pipefail
 
-VERSION="1.2.0"
+VERSION="1.3.0"
 PKG_NAME="asus-thermals-control"
+EXT_UUID="thermals@yash55-max.github.io"
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 DIST_DIR="$SCRIPT_DIR/dist"
 BUILD_DIR="$DIST_DIR/build"
@@ -29,6 +30,10 @@ cp "$SCRIPT_DIR/asus-thermals-control.spec" "$TARBALL_DIR/"
 cp "$SCRIPT_DIR/README.md" "$TARBALL_DIR/"
 cp "$SCRIPT_DIR/LICENSE" "$TARBALL_DIR/"
 cp -r "$SCRIPT_DIR/assets" "$TARBALL_DIR/"
+if [[ -d "$SCRIPT_DIR/gnome-extension" ]]; then
+  cp -r "$SCRIPT_DIR/gnome-extension" "$TARBALL_DIR/"
+  rm -f "$TARBALL_DIR/gnome-extension/$EXT_UUID/schemas/gschemas.compiled"
+fi
 
 tar -czf "$DIST_DIR/${PKG_NAME}-${VERSION}.tar.gz" -C "$BUILD_DIR" "${PKG_NAME}-${VERSION}"
 
@@ -144,6 +149,24 @@ chmod 0755 "$DEB_ROOT/usr/share/${PKG_NAME}/run.sh"
 chmod 0755 "$DEB_ROOT/usr/share/${PKG_NAME}/install-helper.sh"
 
 dpkg-deb --build --root-owner-group "$DEB_ROOT" "$DIST_DIR/${PKG_NAME}_${VERSION}_all.deb"
+
+# 2.5 Standalone GNOME Shell extension bundle (.zip)
+if [[ -d "$SCRIPT_DIR/gnome-extension/$EXT_UUID" ]]; then
+  EXT_STAGE="$BUILD_DIR/$EXT_UUID"
+  cp -r "$SCRIPT_DIR/gnome-extension/$EXT_UUID" "$EXT_STAGE"
+  if command -v glib-compile-schemas >/dev/null 2>&1; then
+    glib-compile-schemas "$EXT_STAGE/schemas"
+  fi
+  (cd "$EXT_STAGE" && python3 -c "
+import os, zipfile
+out = '$DIST_DIR/thermals-gnome-extension-${VERSION}.zip'
+with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as zf:
+    for root, _, files in os.walk('.'):
+        for fn in files:
+            path = os.path.join(root, fn)
+            zf.write(path, os.path.relpath(path, '.'))
+")
+fi
 
 # 3. Build Python Wheel / Sdist if python3-build or setuptools wheel is available
 if python3 -c "import build" 2>/dev/null; then

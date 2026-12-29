@@ -5,6 +5,20 @@ All notable changes to **Thermals** (`asus-thermals-control`) are documented in 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-29
+
+### Added
+- **GNOME Shell Top Bar Extension (`thermals@yash55-max.github.io`)**: Horizontal car-cockpit control console with live Cairo arc gauges (`CPU`, `GPU`, `SSD`, `ACPI`, `Wi-Fi`, `Fan`, `Battery`), drive-mode selector (`Quiet / Balanced / Perf`), `Silent` / `Cooler Boost` paddles, climate-style target temp stepper & presets, Turbo Boost toggle, CPU EPP selector, battery charge cap pills, and bottom quick-action dock.
+- **Two-Way Terminal & Top Bar Sync**: Extension watches `~/.config/thermals/config.json` and `daemon_state.json` via `Gio.FileMonitor` so CLI changes (`thermals --set-*`) reflect immediately in the top bar and vice versa.
+- **Extension Preferences (`prefs.js`)**: Libadwaita preferences for displayed metric, panel position (`left` / `center` / `right`), temperature unit (`°C` / `°F`), poll interval, icon/badge visibility, and custom `thermals` CLI path.
+- **Installer & Release Packaging**: Added `--with-extension` to `install.sh` (installs extension, compiles GSettings schema, and installs `~/.config/systemd/user/thermals.service` with resolved `ExecStart`), plus standalone `thermals-gnome-extension-1.3.0.zip` in `package.sh`.
+
+### Fixed
+- **Background Daemon Reliability**: Added `Environment=PYTHONUNBUFFERED=1` and safe `sudo -n` `ExecStopPost` in `thermals.service`, atomic `daemon_state.json` writes (`tmp` + `os.replace`), flushed daemon logging, and cooldown-guarded CPU/GPU push alert evaluation inside `run_daemon()`.
+- **GNOME Shell 50 Compatibility & UI Polish**: Fixed `PopupBaseMenuItem` `visible` constructor error, switched `St.BoxLayout` to `orientation: Clutter.Orientation.VERTICAL`, moved `spacing` to CSS, and prevented short label ellipsizing across cockpit pills and gauge titles.
+
+---
+
 ## [1.2.0] - 2026-11-14
 
 ### Security & Hardening

@@ -1,0 +1,449 @@
+/* ==========================================================================
+   Thermals — Horizontal Cockpit Panel & Menu Styles (GNOME Shell 48–50)
+   ========================================================================== */
+
+/* ── Top Bar Indicator ──────────────────────────────────────────────────── */
+
+.thermals-panel-box {
+  spacing: 5px;
+}
+
+.thermals-panel-icon {
+  icon-size: 14px;
+}
+
+.thermals-panel-label {
+  font-feature-settings: "tnum";
+  font-weight: 700;
+}
+
+.thermals-profile-badge {
+  font-size: 0.74em;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.14);
+  letter-spacing: 0.04em;
+}
+
+.thermals-badge-quiet {
+  background-color: rgba(52, 211, 153, 0.25);
+  color: #6ee7b7;
+}
+
+.thermals-badge-balanced {
+  background-color: rgba(96, 165, 250, 0.26);
+  color: #93c5fd;
+}
+
+.thermals-badge-performance {
+  background-color: rgba(248, 113, 113, 0.28);
+  color: #fca5a5;
+}
+
+.thermals-normal {
+  color: #34d399;
+}
+
+.thermals-warm {
+  color: #fbbf24;
+}
+
+.thermals-hot {
+  color: #fb923c;
+}
+
+.thermals-critical {
+  color: #f87171;
+}
+
+.thermals-battery {
+  color: #c084fc;
+}
+
+.thermals-muted {
+  color: rgba(226, 232, 240, 0.62);
+  font-size: 0.8em;
+}
+
+/* ── Cockpit Container ──────────────────────────────────────────────────── */
+
+.thermals-menu-item {
+  padding: 0;
+}
+
+.thermals-cockpit {
+  width: 710px;
+  padding: 12px 14px 12px 14px;
+  spacing: 10px;
+}
+
+/* ── Header Bar ─────────────────────────────────────────────────────────── */
+
+.thermals-header-row {
+  spacing: 10px;
+}
+
+.thermals-brand-box {
+  spacing: 8px;
+}
+
+.thermals-brand-icon {
+  icon-size: 18px;
+  color: #38bdf8;
+}
+
+.thermals-brand-title {
+  font-weight: 800;
+  font-size: 0.96em;
+  letter-spacing: 0.06em;
+  color: #f8fafc;
+}
+
+.thermals-host-sep {
+  color: rgba(226, 232, 240, 0.3);
+  font-size: 0.85em;
+}
+
+.thermals-host-label {
+  color: rgba(226, 232, 240, 0.66);
+  font-size: 0.8em;
+}
+
+.thermals-daemon-pill {
+  padding: 3px 11px;
+  min-width: 108px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.06);
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: rgba(226, 232, 240, 0.72);
+}
+
+.thermals-daemon-pill:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.thermals-daemon-pill-on {
+  border-color: rgba(52, 211, 153, 0.45);
+  background-color: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+}
+
+.thermals-daemon-pill-on:hover {
+  background-color: rgba(16, 185, 129, 0.28);
+}
+
+.thermals-icon-btn {
+  padding: 5px 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.thermals-icon-btn:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.thermals-icon-btn StIcon {
+  icon-size: 14px;
+}
+
+/* ── Horizontal Instrument Gauge Cluster ────────────────────────────────── */
+
+.thermals-gauge-strip {
+  spacing: 8px;
+}
+
+.thermals-gauge-card {
+  padding: 8px 6px 7px 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.04);
+  spacing: 2px;
+  min-width: 96px;
+}
+
+.thermals-gauge-area {
+  width: 72px;
+  height: 58px;
+}
+
+.thermals-gauge-value {
+  font-feature-settings: "tnum";
+  font-weight: 800;
+  font-size: 1.02em;
+  padding-top: 8px;
+}
+
+.thermals-gauge-title {
+  font-size: 0.72em;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: rgba(241, 245, 249, 0.88);
+}
+
+.thermals-gauge-sub {
+  font-size: 0.66em;
+  color: rgba(148, 163, 184, 0.82);
+}
+
+/* ── 3-Column Horizontal Control Deck ───────────────────────────────────── */
+
+.thermals-deck {
+  spacing: 9px;
+}
+
+.thermals-card {
+  padding: 10px 11px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.04);
+  spacing: 8px;
+}
+
+.thermals-card-head {
+  spacing: 6px;
+}
+
+.thermals-card-label {
+  font-size: 0.68em;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: rgba(148, 163, 184, 0.92);
+}
+
+.thermals-sub-label {
+  font-size: 0.68em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  min-width: 60px;
+  color: rgba(148, 163, 184, 0.8);
+}
+
+.thermals-epp-section {
+  spacing: 3px;
+}
+
+/* Segmented car-style selector bar */
+.thermals-segment-bar {
+  padding: 2px;
+  border-radius: 9px;
+  background-color: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  spacing: 2px;
+}
+
+.thermals-seg-btn {
+  padding: 5px 6px;
+  border-radius: 7px;
+  font-size: 0.78em;
+  font-weight: 700;
+  color: rgba(226, 232, 240, 0.72);
+  background-color: transparent;
+}
+
+.thermals-seg-btn:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+  color: #f8fafc;
+}
+
+.thermals-seg-active {
+  background-color: rgba(56, 189, 248, 0.26);
+  color: #f0f9ff;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
+.thermals-seg-quiet {
+  background-color: rgba(16, 185, 129, 0.26);
+  color: #d1fae5;
+  border: 1px solid rgba(52, 211, 153, 0.48);
+}
+
+.thermals-seg-balanced {
+  background-color: rgba(59, 130, 246, 0.28);
+  color: #dbeafe;
+  border: 1px solid rgba(96, 165, 250, 0.48);
+}
+
+.thermals-seg-performance {
+  background-color: rgba(239, 68, 68, 0.28);
+  color: #fee2e2;
+  border: 1px solid rgba(248, 113, 113, 0.5);
+}
+
+.thermals-seg-compact {
+  padding: 4px 4px;
+  font-size: 0.72em;
+}
+
+/* Paddle action buttons (Silent / Cooler Boost) */
+.thermals-paddle-row {
+  spacing: 6px;
+}
+
+.thermals-paddle-btn {
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 0.78em;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.thermals-paddle-content {
+  spacing: 5px;
+}
+
+.thermals-paddle-content StIcon {
+  icon-size: 13px;
+}
+
+.thermals-paddle-silent {
+  background-color: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.28);
+  color: #a7f3d0;
+}
+
+.thermals-paddle-silent:hover {
+  background-color: rgba(16, 185, 129, 0.3);
+}
+
+.thermals-paddle-boost {
+  background-color: rgba(239, 68, 68, 0.18);
+  border-color: rgba(248, 113, 113, 0.3);
+  color: #fecaca;
+}
+
+.thermals-paddle-boost:hover {
+  background-color: rgba(239, 68, 68, 0.32);
+}
+
+/* Mini inline ON/OFF toggle pill */
+.thermals-toggle-pill {
+  padding: 2px 10px;
+  min-width: 44px;
+  border-radius: 999px;
+  font-size: 0.68em;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: rgba(255, 255, 255, 0.07);
+  color: rgba(226, 232, 240, 0.65);
+}
+
+.thermals-toggle-pill:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.thermals-toggle-on {
+  border-color: rgba(56, 189, 248, 0.55);
+  background-color: rgba(14, 165, 233, 0.26);
+  color: #e0f2fe;
+}
+
+.thermals-toggle-on:hover {
+  background-color: rgba(14, 165, 233, 0.36);
+}
+
+/* Car climate temp stepper */
+.thermals-climate-row {
+  spacing: 8px;
+}
+
+.thermals-step-btn {
+  width: 30px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 1.05em;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+}
+
+.thermals-step-btn:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.thermals-climate-readout {
+  font-feature-settings: "tnum";
+  font-size: 1.48em;
+  font-weight: 800;
+  color: #f8fafc;
+  min-width: 68px;
+  text-align: center;
+}
+
+.thermals-climate-dim {
+  color: rgba(148, 163, 184, 0.55);
+}
+
+.thermals-preset-row {
+  spacing: 3px;
+}
+
+.thermals-preset-chip {
+  padding: 3px 4px;
+  border-radius: 6px;
+  font-size: 0.71em;
+  font-weight: 700;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: rgba(226, 232, 240, 0.78);
+}
+
+.thermals-preset-chip:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.thermals-preset-active {
+  background-color: rgba(251, 191, 36, 0.24);
+  border-color: rgba(251, 191, 36, 0.52);
+  color: #fef3c7;
+}
+
+/* ── Banner & Footer Dock ───────────────────────────────────────────────── */
+
+.thermals-banner {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background-color: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  font-size: 0.76em;
+  color: #e0f2fe;
+}
+
+.thermals-banner-error {
+  background-color: rgba(248, 113, 113, 0.18);
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #fecaca;
+}
+
+.thermals-dock {
+  spacing: 6px;
+  padding-top: 2px;
+}
+
+.thermals-dock-btn {
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.05);
+  font-size: 0.76em;
+  font-weight: 700;
+  color: rgba(241, 245, 249, 0.88);
+}
+
+.thermals-dock-btn:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.thermals-dock-content {
+  spacing: 6px;
+}
+
+.thermals-dock-content StIcon {
+  icon-size: 13px;
+}

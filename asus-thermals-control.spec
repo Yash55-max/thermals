@@ -1,5 +1,5 @@
 Name:           asus-thermals-control
-Version:        1.2.0
+Version:        1.3.0
 Release:        1%{?dist}
 Summary:        Native Linux hardware telemetry monitor and platform profile manager
 License:        MIT
